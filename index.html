@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+<title>ヘイトジャグラー</title>
+<link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#111">
+<style>
+body{margin:0;background:#111;color:#fff;text-align:center;font-family:-apple-system}
+#lamp{width:140px;height:140px;border-radius:50%;margin:30px auto;background:#222}
+.on{background:red;box-shadow:0 0 35px red}
+button{width:80%;font-size:22px;padding:15px}
+</style>
+</head>
+<body>
+<h1>🎰 ヘイトジャグラー</h1>
+<div id="lamp"></div>
+<p id="msg">レバー叩け（期待すんな）</p>
+<p>回転数：<span id="games">0</span></p>
+<button onclick="spin()">SPIN</button>
+<script>
+let games=0;
+const lamp=document.getElementById("lamp");
+const msg=document.getElementById("msg");
+const g=document.getElementById("games");
+function spin(){
+ games++;g.textContent=games;lamp.classList.remove("on");
+ const r=Math.random();
+ if(r<1/270){lamp.classList.add("on");msg.textContent="💥 BIG（運だけ）";return;}
+ if(r<1/175){lamp.classList.add("on");msg.textContent="😐 REG（微妙）";return;}
+ if(Math.random()<0.15){msg.textContent="👀 お？…はいハズレw";return;}
+ msg.textContent="❌ ハズレ（笑）";
+}
+</script>
+</body>
+</html>
